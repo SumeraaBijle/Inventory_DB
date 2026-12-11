@@ -34,13 +34,6 @@ const workspaceAreas = [
   { icon: FileText, title: 'Reports & warehouses', description: 'Review transaction records, export inventory, and organize locations.' },
 ]
 
-const workflowSteps = [
-  { number: '01', icon: Warehouse, title: 'Create your workspace', description: 'Set up a clear home for your store operations.' },
-  { number: '02', icon: Package, title: 'Add products and suppliers', description: 'Bring product details, pricing, and supplier contacts together.' },
-  { number: '03', icon: ShoppingBasket, title: 'Manage purchases, sales, and inventory', description: 'Keep transactions and stock changes organized as work happens.' },
-  { number: '04', icon: FileText, title: 'Monitor stock and analyze reports', description: 'Review reorder needs, expiry dates, and saved records.' },
-]
-
 const insightCards = [
   {
     icon: Package,
@@ -322,27 +315,6 @@ export default function LandingPage() {
           <p className={styles.analyticsNote}>Visuals are illustrative; no live or sample statistics are shown on this page.</p>
         </section>
 
-        <section className={styles.workflow} id="how-it-works" data-reveal aria-labelledby="workflow-title">
-          <div className={styles.workflowHeading}>
-            <span>HOW IT WORKS</span>
-            <h2 id="workflow-title">A clear path from setup to insight.</h2>
-            <p>Build your workspace step by step, then keep everyday operations moving.</p>
-            <LandingScene kind="workflow" className={styles.workflowScene3d} />
-          </div>
-          <ol className={styles.workflowSteps}>
-            {workflowSteps.map(({ icon: Icon, ...step }) => (
-              <li className={styles.workflowStep} key={step.number}>
-                <div className={styles.stepMeta}>
-                  <span className={styles.stepNumber}>{step.number}</span>
-                  <Icon size={16} />
-                </div>
-                <h3>{step.title}</h3>
-                <p>{step.description}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
-
         <section className={styles.security} data-reveal aria-labelledby="security-title">
           <div className={styles.securityHeading}>
             <span>SECURITY &amp; RELIABILITY</span>
@@ -398,7 +370,6 @@ export default function LandingPage() {
               <a href="#features">Features</a>
               <a href="#insights">Insights</a>
               <a href="#modules">Modules</a>
-              <a href="#how-it-works">How it works</a>
               <a href="#faq">FAQ</a>
               <Link href="/login">Sign in</Link>
             </nav>

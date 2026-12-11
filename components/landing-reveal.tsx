@@ -14,6 +14,12 @@ export default function LandingReveal() {
       '[class*="workflowStep"]', '[class*="securityCard"]', '[class*="faqItem"]',
       '[class*="sceneBadge"]', '[class*="preview"]', '[class*="heroCopy"] > p',
       '[class*="closingActions"] > *',
+      '[class*="eyebrow"]', '[class*="heroActions"] > *', '[class*="scene"]',
+      '[class*="workspaceHeading"]', '[class*="featuresHeading"]',
+      '[class*="insightsHeading"]', '[class*="securityHeading"]',
+      '[class*="faqHeading"]', '[class*="closingCta"]',
+      '[class*="footerTop"]', '[class*="footerBottom"]',
+      '[class*="salesChart"]', '[class*="chartCaption"]',
     ].join(',')))
     const tabs = Array.from(page.querySelectorAll<HTMLElement>('[class*="navActions"] > *, [class*="footerNav"] > *, [class*="heroActions"] > *'))
     const targets = [...new Set([...sections, ...cards, ...tabs])]
