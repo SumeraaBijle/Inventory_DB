@@ -2842,3 +2842,150 @@
     transform: none;
   }
 }
+
+@media (max-width: 700px) {
+  .navActions {
+    gap: 7px;
+  }
+
+  .signIn,
+  .signUp {
+    min-height: 40px;
+  }
+
+  .heroActions {
+    gap: 9px;
+  }
+
+  .primaryAction,
+  .secondaryAction {
+    min-height: 44px;
+  }
+
+  .previewGrid {
+    gap: 8px;
+  }
+
+  .previewTile {
+    min-height: 82px;
+  }
+
+  .workspaceGrid,
+  .featureGrid,
+  .securityGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .insightsLayout,
+  .twoColumn,
+  .insightsLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .insightGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .faqList {
+    gap: 8px;
+  }
+
+  .closingCta {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .closingActions {
+    width: 100%;
+  }
+
+  .ctaPrimary,
+  .ctaSecondary {
+    min-height: 44px;
+  }
+
+  .footerTop {
+    align-items: flex-start;
+  }
+
+  .footerNav {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 420px) {
+  .landing {
+    padding-inline: 12px;
+  }
+
+  .nav {
+    align-items: center;
+  }
+
+  .brandText small {
+    display: none;
+  }
+
+  .navActions .signIn {
+    display: none;
+  }
+
+  .signUp {
+    padding-inline: 11px;
+  }
+
+  .hero {
+    padding: 48px 0 58px;
+  }
+
+  .hero h1 {
+    font-size: clamp(38px, 13vw, 48px);
+  }
+
+  .heroActions {
+    display: grid;
+  }
+
+  .primaryAction,
+  .secondaryAction {
+    width: 100%;
+  }
+
+  .previewGrid,
+  .insightGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .previewTile {
+    min-height: 72px;
+  }
+
+  .featureCard,
+  .workspaceCard,
+  .insightCard,
+  .securityCard,
+  .faqItem {
+    min-height: 0;
+  }
+
+  .salesChart {
+    height: 140px;
+  }
+
+  .closingActions {
+    display: grid;
+  }
+
+  .closingActions a {
+    width: 100%;
+  }
+
+  .footerTop,
+  .footerBottom {
+    flex-direction: column;
+  }
+
+  .footerNav {
+    width: 100%;
+  }
+}

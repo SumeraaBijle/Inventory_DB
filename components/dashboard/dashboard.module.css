@@ -217,3 +217,148 @@
 .supplierBar>i{transition:width .8s cubic-bezier(.2,.75,.25,1)}
 @keyframes barGrow{from{transform:scaleX(.08)}to{transform:scaleX(1)}}
 @media(prefers-reduced-motion:reduce){.velocityRow>div>i{animation:none}.supplierBar>i{transition:none}}
+
+@media (max-width: 620px) {
+  .home {
+    gap: 12px;
+  }
+
+  .hero {
+    min-height: 230px;
+    align-items: flex-start;
+    padding: 18px 16px;
+  }
+
+  .heroCopy {
+    max-width: 78%;
+  }
+
+  .heroCopy h2 {
+    margin-top: 13px;
+    font-size: 26px;
+  }
+
+  .heroCopy p {
+    font-size: 11px;
+  }
+
+  .heroChips {
+    gap: 6px;
+  }
+
+  .heroChips button {
+    min-height: 40px;
+  }
+
+  .heroArt {
+    left: 48%;
+    opacity: .72;
+  }
+
+  .metricGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .metric {
+    min-height: 138px;
+  }
+
+  .analyticsGrid,
+  .twoColumn,
+  .categoryPanel,
+  .velocityColumns {
+    grid-template-columns: 1fr;
+  }
+
+  .categoryPanel {
+    display: flex;
+  }
+
+  .panelHeader {
+    align-items: flex-start;
+  }
+
+  .panelHeader h2 {
+    font-size: 17px;
+  }
+
+  .rangeTabs {
+    flex-wrap: wrap;
+  }
+
+  .salesChart {
+    height: 150px;
+  }
+
+  .expiryStrip {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+
+  .expiryList article {
+    align-items: flex-start;
+  }
+
+  .lowTable {
+    width: 100%;
+  }
+
+  .activityList time {
+    max-width: 58px;
+    text-align: right;
+  }
+
+  .scanButton {
+    right: 12px;
+    bottom: 12px;
+  }
+}
+
+@media (max-width: 420px) {
+  .heroCopy {
+    max-width: 92%;
+  }
+
+  .heroArt {
+    left: 62%;
+  }
+
+  .heroChips {
+    max-width: 240px;
+  }
+
+  .heroChips button {
+    width: 100%;
+  }
+
+  .metricGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .metric {
+    min-height: 124px;
+  }
+
+  .sectionTitle {
+    align-items: flex-start;
+  }
+
+  .sectionTitle > span {
+    max-width: 48%;
+  }
+
+  .expiryStrip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .expiryList article {
+    flex-direction: column;
+  }
+
+  .expiryProduct {
+    width: 100%;
+  }
+
+  .discountAction {
+    align-self: flex-end;
+  }
+}
