@@ -10,6 +10,7 @@ export default function DashboardMotion() {
     const root = document.querySelector<HTMLElement>(`[data-dashboard-motion="${styles.home}"]`)
     if (!root) return
     const targets = Array.from(root.querySelectorAll<HTMLElement>([
+      `.${styles.hero}`, `.${styles.heroCopy} > *`, `.${styles.metricGrid} > *`,
       `.${styles.analyticsGrid} > *`, `.${styles.velocityPanel}`,
       `.${styles.twoColumn} > *`, `.${styles.expiryPanel}`, `.${styles.lowPanel}`,
     ].join(',')))

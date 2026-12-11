@@ -35,7 +35,19 @@ export default function DashboardHome({products,low,expiring,stockValue,loading,
   const firstName=name.trim().split(/\s+/)[0]||'there'
   return <div className={styles.home} data-dashboard-motion={styles.home}>
     <DashboardMotion/>
-    <section className={styles.hero}><div className={styles.heroCopy}><small><i/> LIVE INVENTORY SNAPSHOT</small><h2>Good morning, {firstName}<em>.</em></h2><p>Your store at a glance. Keep the essentials moving and spot what needs attention.</p><div className={styles.heroChips}><button onClick={()=>onOpenInventory()}><b><AnimatedCount value={products.length}/></b> products tracked</button><button onClick={()=>onOpenInventory('Low stock')}><b><AnimatedCount value={low.length}/></b> need attention</button></div></div><div className={styles.heroArt}><LandingScene kind="dashboard" className={styles.heroScene}/><span><i/> Live</span></div></section>
+    <section className={styles.hero}>
+      <div className={styles.heroCopy}>
+        <small><i/> LIVE INVENTORY SNAPSHOT</small>
+        <h2>Good morning, {firstName}<em>.</em></h2>
+        <p>Your store at a glance. Keep the essentials moving and spot what needs attention.</p>
+        <div className={styles.heroChips}>
+          <button onClick={()=>onOpenInventory()}><Boxes size={14}/><span><b><AnimatedCount value={products.length}/></b> products tracked</span></button>
+          <button onClick={()=>onOpenInventory('Low stock')}><AlertTriangle size={14}/><span><b><AnimatedCount value={low.length}/></b> need attention</span></button>
+          <button onClick={()=>onOpenInventory('Expiring soon')}><CalendarClock size={14}/><span><b><AnimatedCount value={expiring.length}/></b> expiry alerts</span></button>
+        </div>
+      </div>
+      <div className={styles.heroArt}><LandingScene kind="dashboard" className={styles.heroScene}/><span><i/> Live</span></div>
+    </section>
     <div className={styles.sectionTitle}><b>STORE OVERVIEW</b><span>Week over week · sample analytics labeled</span></div>
     <section className={styles.metricGrid} aria-label="Store key performance indicators">{metrics.map((metric,index)=><MetricCard key={metric.label} metric={metric} loading={loading} delay={index*.055}/>)}</section>
     <div className={styles.analyticsGrid}><SalesPurchaseChart/><CategoryDonut/></div>

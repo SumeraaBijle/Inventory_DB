@@ -18,7 +18,7 @@ import DashboardHome from './dashboard/dashboard-home'
 import NotificationMenu from './dashboard/notification-menu'
 import SalesPage from './sales/SalesPage'
 const operationItems = [
-  {key:'Overview',label:'Overview',icon:LayoutDashboard},{key:'Inventory',label:'Products',icon:Boxes},{key:'Orders',label:'Orders',icon:ShoppingBasket},{key:'Reports',label:'Reports',icon:FileText},
+  {key:'Overview',label:'Dashboard',icon:LayoutDashboard},{key:'Inventory',label:'Products',icon:Boxes},{key:'Orders',label:'Orders',icon:ShoppingBasket},{key:'Reports',label:'Reports',icon:FileText},
 ]
 const transactionItems = [
   {key:'Sales',label:'Sales',icon:ShoppingBasket},{key:'Purchase Items',label:'Purchase Items',icon:Boxes},{key:'Payments',label:'Payments',icon:FileText},{key:'Stock Transactions',label:'Stock Transactions',icon:History},
@@ -195,7 +195,7 @@ export default function InventoryDashboard() {
   const low = products.filter(p=>p.stock<=p.threshold)
   const expiring = products.filter(p=>daysUntilExpiry(p.expiry)<=3).sort((a,b)=>(a.expiry??'').localeCompare(b.expiry??''))
   const stockValue = products.reduce((sum,p)=>sum+p.stock*(p.cost??p.price),0)
-  const activeLabel=active==='Inventory'?'Products':active
+  const activeLabel=active==='Inventory'?'Products':active==='Overview'?'Dashboard':active
   const sortedTransactions=[...transactions].sort((a,b)=>b.createdAt.localeCompare(a.createdAt))
   const transactionCount=active==='Sales'?sales.length:active==='Purchase Items'?purchaseItems.length:active==='Payments'?payments.length:active==='Stock Transactions'?transactions.length:active==='Warehouses'?warehouses.length:0
   const filteredSales=sales.filter(sale=>matchesRecordSearch(sale,recordQuery)&&(recordFilter==='All records'||sale.status===recordFilter)&&matchesDateRange(sale.saleDate,dateRange))

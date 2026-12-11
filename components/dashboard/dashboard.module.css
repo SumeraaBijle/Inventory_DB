@@ -1,4 +1,50 @@
 .home { display: flex; flex-direction: column; gap: 18px; padding-bottom: 74px; }
+.hero,
+.metric,
+.panel,
+.heroChips button,
+.lowRow,
+.activityList>article,
+.insightRow,
+.expiryList article {
+  transition: transform .24s cubic-bezier(.2,.75,.25,1), border-color .24s ease, box-shadow .24s ease, background .24s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero:hover,
+  .metric:hover,
+  .panel:hover,
+  .lowRow:hover,
+  .activityList>article:hover,
+  .insightRow:hover,
+  .expiryList article:hover {
+    transform: translateY(-5px);
+  }
+
+  .heroChips button:hover {
+    transform: translateY(-3px);
+  }
+
+  .metricIcon,
+  .metric>strong,
+  .metricFoot,
+  .panelHeader h2,
+  .panelHeader p,
+  .legend,
+  .chartDates,
+  .expiryProduct,
+  .discountAction {
+    transition: transform .22s cubic-bezier(.2,.75,.25,1), color .22s ease, box-shadow .22s ease;
+  }
+
+  .metric:hover .metricIcon,
+  .panel:hover .panelHeader h2,
+  .panel:hover .legend,
+  .expiryList article:hover .expiryProduct,
+  .expiryList article:hover .discountAction {
+    transform: translateY(-3px);
+  }
+}
 .heroScene { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .96; }
 .heroScene canvas { display: block; width: 100% !important; height: 100% !important; }
 .heroScene :global(.dashboard-scene-fallback) { display: block; width: 100%; height: 100%; opacity: .82; }
@@ -27,6 +73,8 @@
 .heroChips { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 19px; }
 .heroChips button { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border: 1px solid rgba(219,197,242,.15); border-radius: 10px; background: rgba(18,15,25,.42); color: #d4c8e0; font-size: 10px; cursor: pointer; }
 .heroChips button:hover { border-color: rgba(199,145,241,.45); background: rgba(143,81,186,.16); }
+.heroChips button svg { flex: 0 0 auto; color: #d9b2f2; }
+.heroChips button span { display: inline-flex; align-items: baseline; gap: 4px; }
 .heroChips b { color: #fff; font-size: 14px; }
 .heroArt { position: absolute; inset: 0 0 0 44%; }
 .heroArt>span { position: absolute; z-index: 3; top: 18px; right: 22px; display: flex; align-items: center; gap: 9px; color: #d2c3e3; font-size: 10px; }

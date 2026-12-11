@@ -3246,6 +3246,36 @@ html[data-theme='dark'] body {
   transition: inset .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
 }
 
+.ghost-cursor-halo::before,
+.ghost-cursor-halo::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.ghost-cursor-halo::before {
+  inset: -5px;
+  border: 1px solid rgba(100,226,193,.18);
+  animation: ghostLightPulse 1.8s ease-in-out infinite;
+}
+
+.ghost-cursor-halo::after {
+  width: 8px;
+  height: 8px;
+  right: -3px;
+  bottom: 3px;
+  background: #64e2c1;
+  box-shadow: 0 0 12px rgba(100,226,193,.95), 0 0 24px rgba(174,108,255,.55);
+  transform: scale(calc(.8 + var(--cursor-speed, 0)));
+  transition: transform .12s ease;
+}
+
+@keyframes ghostLightPulse {
+  0%,100% { opacity: .25; transform: scale(.96); }
+  50% { opacity: .9; transform: scale(1.08); }
+}
+
 .ghost-cursor-icon {
   position: absolute;
   top: 50%;
@@ -3432,7 +3462,47 @@ html.ghost-cursor-enabled [contenteditable='true'] {
 .sidebar-toggle { display: grid; width: 38px; height: 38px; flex: 0 0 auto; place-items: center; border: 1px solid rgba(190,151,255,.18); border-radius: 11px; background: rgba(35,29,45,.75); color: #d8c6ec; cursor: pointer; transition: color .18s ease, border-color .18s ease, background .18s ease; }
 .sidebar-toggle:hover { border-color: rgba(190,151,255,.42); background: rgba(113,72,151,.28); color: #fff; }
 .sidebar-toggle:focus-visible { outline: 2px solid #c99aff; outline-offset: 3px; }
-@media (min-width: 851px) { .sidebar { transition: transform .24s ease, opacity .2s ease; } .main-content { transition: margin-left .24s ease; } .app-shell.sidebar-hidden .sidebar { transform: translateX(calc(-100% - 28px)); opacity: 0; pointer-events: none; } .app-shell.sidebar-hidden .main-content { margin-left: 0; } .mobile-menu { display: none; } }
+@media (min-width: 851px) {
+  .sidebar { transition: width .24s ease, padding .24s ease, transform .24s ease, opacity .2s ease; }
+  .main-content { transition: margin-left .24s ease; }
+  .app-shell.sidebar-hidden .sidebar {
+    width: 72px;
+    padding-inline: 10px;
+  }
+  .app-shell.sidebar-hidden .main-content { margin-left: 72px; }
+  .app-shell.sidebar-hidden .sidebar-brand-row { justify-content: center; padding-inline: 0; }
+  .app-shell.sidebar-hidden .brand { display: grid; width: 44px; height: 44px; place-items: center; padding: 0; }
+  .app-shell.sidebar-hidden .brand-mark { width: 40px; height: 40px; }
+  .app-shell.sidebar-hidden .brand-copy,
+  .app-shell.sidebar-hidden .sidebar-collapse-btn,
+  .app-shell.sidebar-hidden .store-meta,
+  .app-shell.sidebar-hidden .store-chevron,
+  .app-shell.sidebar-hidden .sidebar-search,
+  .app-shell.sidebar-hidden .nav-caption,
+  .app-shell.sidebar-hidden .nav-caption-chevron,
+  .app-shell.sidebar-hidden .nav-label,
+  .app-shell.sidebar-hidden .nav-count,
+  .app-shell.sidebar-hidden .nav-alert,
+  .app-shell.sidebar-hidden .help-card > span:nth-child(2),
+  .app-shell.sidebar-hidden .help-card > svg,
+  .app-shell.sidebar-hidden .profile > span:nth-child(2),
+  .app-shell.sidebar-hidden .profile > svg { display: none; }
+  .app-shell.sidebar-hidden .store-switcher-wrap { display: flex; justify-content: center; }
+  .app-shell.sidebar-hidden .store-switch { width: 44px; height: 44px; justify-content: center; padding: 0; }
+  .app-shell.sidebar-hidden .store-icon { width: 36px; height: 36px; }
+  .app-shell.sidebar-hidden .nav-group { display: flex; flex-direction: column; align-items: center; }
+  .app-shell.sidebar-hidden .nav-caption-btn { width: 44px; height: 18px; justify-content: center; padding: 0; }
+  .app-shell.sidebar-hidden .sidebar nav { align-items: center; }
+  .app-shell.sidebar-hidden .nav-link { width: 44px; height: 44px; justify-content: center; padding: 0; }
+  .app-shell.sidebar-hidden .nav-icon-wrap { width: 34px; height: 34px; flex-basis: 34px; }
+  .app-shell.sidebar-hidden .sidebar-bottom { align-items: center; }
+  .app-shell.sidebar-hidden .help-card { width: 44px; height: 44px; justify-content: center; padding: 0; }
+  .app-shell.sidebar-hidden .help-icon { width: 34px; height: 34px; }
+  .app-shell.sidebar-hidden .profile { width: 44px; height: 44px; justify-content: center; padding: 0; }
+  .app-shell.sidebar-hidden .avatar { width: 36px; height: 36px; }
+  .app-shell.sidebar-hidden .profile-menu { position: fixed; left: 82px; bottom: 18px; }
+  .mobile-menu { display: none; }
+}
 @media (max-width: 850px) { .sidebar-toggle { display: none; } }
 
 /* Refined transaction database tables */

@@ -1338,6 +1338,12 @@
   animation: intro-mark .45s .08s ease-out forwards;
 }
 
+.introMark > * {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+
 .introCopy {
   display: flex;
   flex-direction: column;

@@ -6,6 +6,7 @@ import PlasmaBackdrop from '@/components/plasma-backdrop'
 import LandingReveal from '@/components/landing-reveal'
 import LandingScene from '@/components/landing-scenes'
 import ParticleText from '@/components/ParticleText'
+import ElectricLogo from '@/components/ElectricLogo'
 
 const features = [
   {
@@ -118,7 +119,7 @@ export default function LandingPage() {
       <PlasmaBackdrop className="plasma-landing-backdrop" />
       <div className={styles.introOverlay} aria-hidden="true">
         <div className={styles.introContent}>
-          <span className={styles.introMark}><InvenzoLogo /></span>
+          <span className={styles.introMark}><ElectricLogo theme="dark" color="#f2dcff" glowColor="#c56cff" scale={0.72} intensity={1.15} glow={1.2} speed={2.1} interactive={false} /></span>
           <span className={styles.introCopy}>
             <strong>Invenzo</strong>
             <small>MARKET OPERATIONS</small>

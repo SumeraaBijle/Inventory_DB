@@ -19,11 +19,17 @@ export default function GhostCursor() {
     let currentY = 0
     let positioned = false
     let animationFrame = 0
+    let previousX = 0
+    let previousY = 0
 
     const animate = () => {
       currentX += (targetX - currentX) * 0.28
       currentY += (targetY - currentY) * 0.28
       cursor.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) translate(-50%, -50%)`
+      const speed = Math.hypot(targetX - previousX, targetY - previousY)
+      cursor.style.setProperty('--cursor-speed', String(Math.min(1, speed / 28)))
+      previousX = currentX
+      previousY = currentY
 
       if (Math.abs(targetX - currentX) > 0.2 || Math.abs(targetY - currentY) > 0.2) {
         animationFrame = requestAnimationFrame(animate)
