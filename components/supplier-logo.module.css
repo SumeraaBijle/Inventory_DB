@@ -1,0 +1,75 @@
+.logo {
+  display: flex;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  border: 1px solid rgba(58, 52, 73, .08);
+  border-radius: 12px;
+  box-shadow: inset 0 1px rgba(255, 255, 255, .45), 0 3px 8px rgba(54, 43, 74, .07);
+}
+
+.logo span {
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  line-height: 1;
+}
+
+.forest {
+  background: linear-gradient(145deg, #e0f0e5, #cce4d2);
+  color: #3e7352;
+}
+
+.violet {
+  background: linear-gradient(145deg, #eee6f8, #ddd0ef);
+  color: #71549d;
+}
+
+.blue {
+  background: linear-gradient(145deg, #e2eff7, #cfdfed);
+  color: #527795;
+}
+
+.rose {
+  background: linear-gradient(145deg, #f8e8e8, #eed4d6);
+  color: #9a5c66;
+}
+
+.amber {
+  background: linear-gradient(145deg, #f8efdc, #eddfbc);
+  color: #8d7442;
+}
+
+:global(:root[data-theme='dark']) .logo {
+  border-color: rgba(215, 202, 235, .16);
+  box-shadow: inset 0 1px rgba(255, 255, 255, .08);
+}
+
+:global(:root[data-theme='dark']) .forest {
+  background: rgba(104, 151, 117, .2);
+  color: #b6dfbf;
+}
+
+:global(:root[data-theme='dark']) .violet {
+  background: rgba(142, 113, 184, .22);
+  color: #d3bdf2;
+}
+
+:global(:root[data-theme='dark']) .blue {
+  background: rgba(92, 136, 166, .22);
+  color: #b6d5eb;
+}
+
+:global(:root[data-theme='dark']) .rose {
+  background: rgba(164, 100, 115, .2);
+  color: #efc1c8;
+}
+
+:global(:root[data-theme='dark']) .amber {
+  background: rgba(168, 137, 75, .2);
+  color: #e9d39f;
+}

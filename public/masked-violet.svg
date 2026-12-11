@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 800" fill="none">
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5f36a1"/><stop offset=".48" stop-color="#bd6ce7"/><stop offset="1" stop-color="#35cfc6"/></linearGradient>
+    <radialGradient id="glowA" cx="0" cy="0" r="1" gradientTransform="matrix(450 0 0 350 410 260)" gradientUnits="userSpaceOnUse"><stop stop-color="#f2caff"/><stop offset="1" stop-color="#a153d6" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glowB" cx="0" cy="0" r="1" gradientTransform="matrix(390 0 0 280 1020 570)" gradientUnits="userSpaceOnUse"><stop stop-color="#57e3d1"/><stop offset="1" stop-color="#57e3d1" stop-opacity="0"/></radialGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="55"/></filter>
+  </defs>
+  <path fill="url(#base)" d="M0 0h1400v800H0z"/>
+  <path fill="url(#glowA)" filter="url(#blur)" d="M0 0h1400v800H0z" opacity=".8"/>
+  <path fill="url(#glowB)" filter="url(#blur)" d="M0 0h1400v800H0z" opacity=".8"/>
+  <path stroke="#fff" stroke-opacity=".38" stroke-width="2" d="M-80 650C200 430 350 780 650 490s480-50 830-390"/>
+  <path stroke="#e9c5ff" stroke-opacity=".28" stroke-width="3" d="M-60 180c330 260 480-190 760 40s390 150 760 290"/>
+</svg>

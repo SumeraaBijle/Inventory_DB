@@ -1,0 +1,20 @@
+'use client'
+
+import { AnimatePresence, motion } from 'framer-motion'
+import { Download, Mail, MapPin, Phone, Printer, RotateCcw, X } from 'lucide-react'
+import type { Product } from '@/lib/inventory-data'
+import { sampleSaleLines, type JoinedSale, type SaleLine } from '@/lib/sales-mock-data'
+import styles from './sales.module.css'
+
+const inr=(n:number)=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2}).format(n)
+export function InvoiceDrawer({ sale, products, lineItems, onClose, onRefund, onPrint }: { sale:JoinedSale|null; products:Product[]; lineItems:Record<number,SaleLine[]>; onClose:()=>void; onRefund:(sale:JoinedSale)=>void; onPrint:(sale:JoinedSale)=>void }) {
+  return <AnimatePresence>{sale&&<><motion.button className={styles.drawerShade} aria-label="Close invoice details" onClick={onClose} initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}}/><motion.aside className={styles.drawer} role="dialog" aria-modal="true" aria-label={`Invoice ${sale.invoiceNumber}`} initial={{x:'100%'}} animate={{x:0}} exit={{x:'100%'}} transition={{type:'spring',damping:28,stiffness:280}}>
+    <header className={styles.drawerHeader}><div><span className={styles.overline}>SALE DETAILS</span><h2>{sale.invoiceNumber}</h2><small>Sale ID #{sale.id.toString().padStart(4,'0')}</small></div><button onClick={onClose} aria-label="Close"><X size={18}/></button></header>
+    <div className={styles.drawerBody}><div className={styles.invoiceStatus}><span className={`${styles.status} ${styles[sale.status==='Refunded'?'refunded':sale.status==='Completed'||sale.status==='Paid'?'paid':'pending']}`}><i/>{sale.status==='Completed'?'Paid':sale.status}</span><time>{new Date(sale.saleDate.replace(' ','T')).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})}</time></div>
+      <section className={styles.customerInfo}><div className={styles.largeAvatar}>{sale.customerName.split(' ').map(x=>x[0]).slice(0,2).join('').toUpperCase()}</div><div><small>Customer</small><b>{sale.customerName}</b><span><Mail size={12}/>{sale.customerEmail}</span><span><Phone size={12}/>{sale.customerPhone}</span><span><MapPin size={12}/>{sale.customerCity}</span></div></section>
+      <section className={styles.invoiceBlock}><div className={styles.blockTitle}><b>Items purchased</b><small>{lineItems[sale.id]?'Saved sale lines':'Demo line details'}</small></div><div className={styles.lines}>{(lineItems[sale.id]??sampleSaleLines[sale.id]??[{productId:products[0]?.id??201,quantity:1,unitPrice:sale.subtotal}]).map((line,i)=>{const product=products.find(p=>p.id===line.productId);return <div key={`${line.productId}-${i}`}><span><b>{product?.name??`Product ${line.productId}`}</b><small>{line.quantity} × {inr(line.unitPrice)}</small></span><strong>{inr(line.quantity*line.unitPrice)}</strong></div>})}</div><div className={styles.totals}><p><span>Subtotal</span><b>{inr(sale.subtotal)}</b></p><p><span>Discount</span><b className={styles.discount}>−{inr(sale.discountAmount)}</b></p><p><span>Tax</span><b>{inr(sale.taxAmount)}</b></p><p className={styles.grandTotal}><span>Total paid</span><strong>{inr(sale.totalAmount)}</strong></p></div></section>
+      <section className={styles.invoiceMeta}><span>Payment method<b>{sale.paymentMode}</b></span><span>Processed by<b>{sale.employeeName}</b></span><span>Location<b>{sale.warehouseName} · {sale.warehouseLocation}</b></span></section>
+      <p className={styles.previewNote}>{lineItems[sale.id]?'Invoice lines are saved in this browser preview.':'Product lines are sample detail because the existing sales records store totals without line-item records.'}</p>
+    </div><footer className={styles.drawerFooter}><button onClick={()=>onPrint(sale)}><Printer size={15}/>Print invoice</button><button onClick={()=>onPrint(sale)}><Download size={15}/>Download PDF</button>{sale.status!=='Refunded'&&<button className={styles.refundButton} onClick={()=>onRefund(sale)}><RotateCcw size={15}/>Refund</button>}</footer>
+  </motion.aside></>}</AnimatePresence>
+}
