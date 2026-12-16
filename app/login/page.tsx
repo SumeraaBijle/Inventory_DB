@@ -1,38 +1,34 @@
 'use client'
 
-import { type FormEvent, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
-import { ArrowLeft, ArrowRight, Eye, EyeOff, LockKeyhole, Mail, Sparkles } from 'lucide-react'
+import { ArrowLeft, Sparkles } from 'lucide-react'
 import AuthBackdrop from '@/components/auth-backdrop'
 import AuthVisual from '@/components/auth-visual'
 import styles from '@/components/auth-enhanced.module.css'
+import { apiFetch, saveAccessToken } from '@/lib/api'
+
+declare global { interface Window { google?: { accounts: { id: { initialize: (options: { client_id: string; callback: (response: { credential: string }) => void }) => void; renderButton: (element: HTMLElement, options: Record<string, string>) => void } } } } }
 
 export default function LoginPage() {
   const router = useRouter()
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
-  const [showPassword, setShowPassword] = useState(false)
+  const [loading, setLoading] = useState(false)
   const [notice, setNotice] = useState('')
 
-  function signIn(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    const normalizedEmail = email.trim().toLowerCase()
-    const name =
-      normalizedEmail
-        .split('@')[0]
-        .split(/[._-]+/)
-        .filter(Boolean)
-        .map(part => part.charAt(0).toUpperCase() + part.slice(1))
-        .join(' ') || 'Store user'
-    try {
-      sessionStorage.setItem('fieldnote-current-user', JSON.stringify({ name, email: normalizedEmail }))
-      router.replace('/dashboard')
-    } catch (error) {
-      console.error('Unable to save the demo user profile for this session.', error)
-      setNotice('Your profile could not be saved in this browser session. Please enable session storage and try again.')
-    }
-  }
+  useEffect(() => {
+    const script = document.createElement('script'); script.src = 'https://accounts.google.com/gsi/client'; script.async = true; script.onload = () => {
+      const clientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID
+      const button = document.getElementById('google-sign-in-button')
+      if (!clientId || !button || !window.google) return
+      window.google.accounts.id.initialize({ client_id: clientId, callback: async ({ credential }) => {
+        setLoading(true); setNotice('')
+        try { const result = await apiFetch<{ access: string }>('/api/auth/google/', { method: 'POST', body: JSON.stringify({ id_token: credential }) }); saveAccessToken(result.access); router.replace('/dashboard') }
+        catch (error) { setNotice(error instanceof Error ? error.message : 'Google sign-in failed.') }
+        finally { setLoading(false) }
+      } }); window.google.accounts.id.renderButton(button, { theme: 'outline', size: 'large', width: '320' })
+    }; document.head.appendChild(script); return () => script.remove()
+  }, [router])
 
   return (
     <main className={`login-page auth-page ${styles.authPage}`}>
@@ -56,53 +52,11 @@ export default function LoginPage() {
             </div>
           </div>
 
-          <form className="login-form" onSubmit={signIn}>
-            <label>
-              Email address
-              <span className="login-input-wrap">
-                <Mail size={17} />
-                <input
-                  type="email"
-                  name="email"
-                  autoComplete="email"
-                  placeholder="you@willowmarket.com"
-                  value={email}
-                  onChange={event => setEmail(event.target.value)}
-                  required
-                />
-              </span>
-            </label>
-            <label>
-              Password
-              <span className="login-input-wrap">
-                <LockKeyhole size={17} />
-                <input
-                  type={showPassword ? 'text' : 'password'}
-                  name="password"
-                  autoComplete="current-password"
-                  placeholder="Enter your password"
-                  value={password}
-                  onChange={event => setPassword(event.target.value)}
-                  required
-                />
-                <button
-                  type="button"
-                  className={styles.togglePassword}
-                  onClick={() => setShowPassword(value => !value)}
-                  aria-label={showPassword ? 'Hide password' : 'Show password'}
-                >
-                  {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
-                </button>
-              </span>
-            </label>
-            <button type="submit" className={`button button-primary login-submit ${styles.authSubmit}`}>
-              Sign in <ArrowRight size={16} />
-            </button>
-          </form>
+          <div className="login-form"><div id="google-sign-in-button" aria-label="Sign in with Google" />{loading && <p>Signing you in…</p>}</div>
 
           {notice && <p className="auth-notice" role="alert">{notice}</p>}
           <div className="auth-switch">New to Invenzo? <Link href="/signup">Create an account</Link></div>
-          <p className="login-demo-note">Demo sign-in only. Authentication is not connected.</p>
+          <p className="login-demo-note">Your Google ID token is verified by the Django API; application tokens are issued after verification.</p>
         </section>
       </div>
 
