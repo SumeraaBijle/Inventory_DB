@@ -2255,6 +2255,40 @@ button:not(:disabled):hover {
   margin-top: 4px;
 }
 
+#google-sign-in-button {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+#google-sign-in-button > div {
+  max-width: 100%;
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 17px 0 12px;
+  color: #91879f;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  flex: 1;
+  height: 1px;
+  background: #e7e0ed;
+  content: '';
+}
+
+:root[data-theme='dark'] .auth-divider::before,
+:root[data-theme='dark'] .auth-divider::after {
+  background: rgba(224, 200, 255, .14);
+}
+
 .auth-switch {
   margin-top: 17px;
   color: #625a70;
@@ -2343,6 +2377,10 @@ button:not(:disabled):hover {
 
   .auth-card {
     padding: 25px 21px;
+  }
+
+  #google-sign-in-button iframe {
+    max-width: 100%;
   }
 }
 

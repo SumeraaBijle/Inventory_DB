@@ -12,21 +12,23 @@ export default function AuthBackdrop() {
       <NeonGlyphs
         className={styles.backdropGlyphs}
         colors={NEON_COLORS}
-        cellSize={18}
-        depth={14}
+        // Keep the decorative layer light enough that form interaction stays responsive.
+        cellSize={24}
+        depth={10}
         tilt={28}
         turn={-5}
         perspective={64}
-        sway={0.55}
-        density={0.14}
-        speed={0.16}
-        trails={0.28}
-        glow={0.95}
-        flicker={0.55}
-        scramble={0.55}
-        brightness={1.12}
-        fade={0.55}
-        aberration={0.6}
+        sway={0.35}
+        density={0.1}
+        speed={0.08}
+        trails={0.12}
+        glow={0.55}
+        flicker={0.3}
+        scramble={0.3}
+        brightness={1}
+        fade={0.65}
+        aberration={0.25}
+        dpr={1}
         mouseInteraction={true}
         burstOnClick={true}
       />

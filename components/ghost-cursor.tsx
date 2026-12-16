@@ -25,6 +25,7 @@ export default function GhostCursor() {
     const animate = () => {
       currentX += (targetX - currentX) * 0.28
       currentY += (targetY - currentY) * 0.28
+      // Only update the compositor transform; avoid layout/style work while moving.
       cursor.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) translate(-50%, -50%)`
       const speed = Math.hypot(targetX - previousX, targetY - previousY)
       cursor.style.setProperty('--cursor-speed', String(Math.min(1, speed / 28)))

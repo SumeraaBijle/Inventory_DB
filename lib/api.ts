@@ -5,14 +5,20 @@ export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise
   const headers = new Headers(init.headers)
   headers.set('Content-Type', 'application/json')
   if (access) headers.set('Authorization', `Bearer ${access}`)
-  let response = await fetch(`${API_BASE_URL}${path}`, { ...init, headers, credentials: 'include' })
+  let response: Response
+  const requestPath = path.endsWith('/') ? path.slice(0, -1) : path
+  try {
+    response = await fetch(`${API_BASE_URL}${requestPath}`, { ...init, headers, credentials: 'include' })
+  } catch {
+    throw new Error(`Cannot reach the API at ${API_BASE_URL}. Make sure Django is running and restart Next.js after changing .env.local.`)
+  }
   if (response.status === 401 && path !== '/api/auth/token/refresh/') {
-    const refresh = await fetch(`${API_BASE_URL}/api/auth/token/refresh/`, { method: 'POST', credentials: 'include' })
+    const refresh = await fetch(`${API_BASE_URL}/api/auth/token/refresh`, { method: 'POST', credentials: 'include' })
     if (refresh.ok) {
       const refreshed = await refresh.json()
       sessionStorage.setItem('invenzo-access-token', refreshed.access)
       headers.set('Authorization', `Bearer ${refreshed.access}`)
-      response = await fetch(`${API_BASE_URL}${path}`, { ...init, headers, credentials: 'include' })
+      response = await fetch(`${API_BASE_URL}${requestPath}`, { ...init, headers, credentials: 'include' })
     }
   }
   if (!response.ok) throw new Error((await response.json().catch(() => ({}))).detail || 'Request failed')

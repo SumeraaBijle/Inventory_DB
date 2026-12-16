@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { type FormEvent, useCallback, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { ArrowLeft, Sparkles } from 'lucide-react'
@@ -8,27 +8,38 @@ import AuthBackdrop from '@/components/auth-backdrop'
 import AuthVisual from '@/components/auth-visual'
 import styles from '@/components/auth-enhanced.module.css'
 import { apiFetch, saveAccessToken } from '@/lib/api'
-
-declare global { interface Window { google?: { accounts: { id: { initialize: (options: { client_id: string; callback: (response: { credential: string }) => void }) => void; renderButton: (element: HTMLElement, options: Record<string, string>) => void } } } } }
+import GoogleAuthButton from '@/components/google-auth-button'
 
 export default function LoginPage() {
   const router = useRouter()
   const [loading, setLoading] = useState(false)
   const [notice, setNotice] = useState('')
 
-  useEffect(() => {
-    const script = document.createElement('script'); script.src = 'https://accounts.google.com/gsi/client'; script.async = true; script.onload = () => {
-      const clientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID
-      const button = document.getElementById('google-sign-in-button')
-      if (!clientId || !button || !window.google) return
-      window.google.accounts.id.initialize({ client_id: clientId, callback: async ({ credential }) => {
-        setLoading(true); setNotice('')
-        try { const result = await apiFetch<{ access: string }>('/api/auth/google/', { method: 'POST', body: JSON.stringify({ id_token: credential }) }); saveAccessToken(result.access); router.replace('/dashboard') }
-        catch (error) { setNotice(error instanceof Error ? error.message : 'Google sign-in failed.') }
-        finally { setLoading(false) }
-      } }); window.google.accounts.id.renderButton(button, { theme: 'outline', size: 'large', width: '320' })
-    }; document.head.appendChild(script); return () => script.remove()
+  const googleLogin = useCallback(async (credential: string) => {
+    setLoading(true); setNotice('')
+    try {
+      const result = await apiFetch<{ access: string }>('/api/auth/google/', { method: 'POST', body: JSON.stringify({ id_token: credential }) })
+      if (!result.access) throw new Error('Google sign-in did not return an application token.')
+      saveAccessToken(result.access)
+      router.replace('/dashboard')
+      router.refresh()
+    }
+    catch (error) { setNotice(error instanceof Error ? error.message : 'Google sign-in failed.') }
+    finally { setLoading(false) }
   }, [router])
+
+  const login = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault(); setLoading(true); setNotice('')
+    const form = new FormData(event.currentTarget)
+    try {
+      const result = await apiFetch<{ access: string }>('/api/auth/login/', { method: 'POST', body: JSON.stringify({ email: form.get('email'), password: form.get('password') }) })
+      saveAccessToken(result.access)
+      router.replace('/dashboard')
+      router.refresh()
+    }
+    catch (error) { setNotice(error instanceof Error ? error.message : 'Sign-in failed.') }
+    finally { setLoading(false) }
+  }
 
   return (
     <main className={`login-page auth-page ${styles.authPage}`}>
@@ -52,7 +63,13 @@ export default function LoginPage() {
             </div>
           </div>
 
-          <div className="login-form"><div id="google-sign-in-button" aria-label="Sign in with Google" />{loading && <p>Signing you in…</p>}</div>
+          <form className="login-form" onSubmit={login}>
+            <label>Email address<span className="login-input-wrap"><input type="email" name="email" autoComplete="email" placeholder="you@example.com" required /></span></label>
+            <label>Password<span className="login-input-wrap"><input type="password" name="password" autoComplete="current-password" placeholder="Your password" required /></span></label>
+            <button type="submit" className={`button button-primary login-submit ${styles.authSubmit}`} disabled={loading}>{loading ? 'Signing in…' : 'Sign in'}</button>
+          </form>
+          <div className="auth-divider"><span>or continue with</span></div>
+          <GoogleAuthButton onCredential={googleLogin} onError={setNotice} />
 
           {notice && <p className="auth-notice" role="alert">{notice}</p>}
           <div className="auth-switch">New to Invenzo? <Link href="/signup">Create an account</Link></div>
