@@ -155,6 +155,12 @@ export default function InventoryDashboard() {
   },[])
   useEffect(()=>{
     try{
+      const demoNotice=sessionStorage.getItem('fieldnote-demo-notice')
+      if(demoNotice){
+        sessionStorage.removeItem('fieldnote-demo-notice')
+        setNotice(demoNotice)
+        setTimeout(()=>setNotice(current=>current===demoNotice?'':current),5000)
+      }
       const savedProfile=sessionStorage.getItem('fieldnote-current-user')
       if(savedProfile===null)return
       const parsed:unknown=JSON.parse(savedProfile)
@@ -222,6 +228,8 @@ export default function InventoryDashboard() {
   async function signOut(){
     try{
       sessionStorage.removeItem('fieldnote-current-user')
+      sessionStorage.removeItem('fieldnote-auth-mode')
+      sessionStorage.removeItem('fieldnote-demo-notice')
       clearAccessToken()
       await apiFetch('/api/auth/logout/', { method: 'POST' }).catch(() => undefined)
       window.location.assign('/')

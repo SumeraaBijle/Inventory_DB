@@ -6,7 +6,16 @@ import { ArrowLeft, Sparkles } from 'lucide-react'
 import AuthBackdrop from '@/components/auth-backdrop'
 import AuthVisual from '@/components/auth-visual'
 import styles from '@/components/auth-enhanced.module.css'
-import { apiFetch, completeSignIn, startDemoSession } from '@/lib/api'
+import { ApiUnavailableError, apiFetch, completeSignIn, startDemoSession } from '@/lib/api'
+
+function nameFromEmail(email: string) {
+  const username = email.split('@')[0] ?? ''
+  return username
+    .split(/[._+-]+/)
+    .filter(Boolean)
+    .map(part => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(' ') || 'Demo User'
+}
 
 export default function LoginPage() {
   const [loading, setLoading] = useState(false)
@@ -15,12 +24,19 @@ export default function LoginPage() {
   const login = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault(); setLoading(true); setNotice('')
     const form = new FormData(event.currentTarget)
+    const email = String(form.get('email') ?? '').trim().toLowerCase()
     try {
-      const result = await apiFetch<{ access: string; user?: { email?: string; first_name?: string; last_name?: string; given_name?: string; family_name?: string } }>('/api/auth/login/', { method: 'POST', body: JSON.stringify({ email: form.get('email'), password: form.get('password') }) })
+      const result = await apiFetch<{ access: string; user?: { email?: string; first_name?: string; last_name?: string; given_name?: string; family_name?: string } }>('/api/auth/login/', { method: 'POST', body: JSON.stringify({ email, password: form.get('password') }) })
       completeSignIn(result)
       return
     }
-    catch (error) { setNotice(error instanceof Error ? error.message : 'Sign-in failed.') }
+    catch (error) {
+      if (error instanceof ApiUnavailableError) {
+        startDemoSession(nameFromEmail(email), email)
+        return
+      }
+      setNotice(error instanceof Error ? error.message : 'Sign-in failed.')
+    }
     finally { setLoading(false) }
   }
 
