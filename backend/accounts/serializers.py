@@ -1,7 +1,5 @@
 from rest_framework import serializers
 from .models import User
-class GoogleLoginSerializer(serializers.Serializer):
-    id_token = serializers.CharField(trim_whitespace=True, min_length=20)
 
 class LoginSerializer(serializers.Serializer):
     email = serializers.EmailField()

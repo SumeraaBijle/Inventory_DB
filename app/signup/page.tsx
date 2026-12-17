@@ -1,12 +1,11 @@
 'use client'
 
-import { type FormEvent, useCallback, useMemo, useState } from 'react'
+import { type FormEvent, useMemo, useState } from 'react'
 import Link from 'next/link'
 import { ArrowLeft, ArrowRight, Building2, Eye, EyeOff, LockKeyhole, Mail, Sparkles, UserRound } from 'lucide-react'
 import AuthBackdrop from '@/components/auth-backdrop'
 import AuthVisual from '@/components/auth-visual'
 import styles from '@/components/auth-enhanced.module.css'
-import GoogleAuthButton from '@/components/google-auth-button'
 import { apiFetch, completeSignIn } from '@/lib/api'
 
 export default function SignupPage() {
@@ -37,17 +36,6 @@ export default function SignupPage() {
     } catch (error) { setNotice(error instanceof Error ? error.message : 'Account creation failed.') }
     finally { setLoading(false) }
   }
-
-  const googleSignup = useCallback(async (credential: string) => {
-    setLoading(true); setNotice('')
-    try {
-      const result = await apiFetch<{ access: string; user?: { email?: string; first_name?: string; last_name?: string; given_name?: string; family_name?: string } }>('/api/auth/google/', { method: 'POST', body: JSON.stringify({ id_token: credential }) })
-      completeSignIn(result)
-      return
-    }
-    catch (error) { setNotice(error instanceof Error ? error.message : 'Google sign-up failed.') }
-    finally { setLoading(false) }
-  }, [])
 
   return (
     <main className={`login-page auth-page ${styles.authPage}`}>
@@ -128,12 +116,9 @@ export default function SignupPage() {
             </button>
           </form>
 
-          <div className="auth-divider"><span>or continue with</span></div>
-          <GoogleAuthButton onCredential={googleSignup} onError={setNotice} />
-
           {notice && <p className="auth-notice" role="status">{notice}</p>}
           <div className="auth-switch">Already have an account? <Link href="/login">Sign in</Link></div>
-          <p className="login-demo-note">Demo form only. Authentication is not connected.</p>
+          <p className="login-demo-note">Your account is secured with your email and password.</p>
         </section>
       </div>
 

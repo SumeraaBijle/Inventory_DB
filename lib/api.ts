@@ -13,7 +13,7 @@ function errorMessage(payload: unknown) {
 export type AuthUser = { email?: string; first_name?: string; last_name?: string; given_name?: string; family_name?: string }
 
 export function completeSignIn(result: { access?: string; user?: AuthUser }) {
-  if (!result.access) throw new Error('Google sign-in did not return an application token.')
+  if (!result.access) throw new Error('Sign-in did not return an application token.')
   saveAccessToken(result.access)
   sessionStorage.removeItem('fieldnote-auth-mode')
   const user = result.user
@@ -43,7 +43,7 @@ export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise
   } catch {
     throw new Error(`Cannot reach the API at ${API_BASE_URL}. Make sure Django is running and restart Next.js after changing .env.local.`)
   }
-  const skipRefresh = /\/api\/auth\/(login|google|register|token\/refresh)\/?$/.test(path)
+  const skipRefresh = /\/api\/auth\/(login|register|token\/refresh)\/?$/.test(path)
   if (response.status === 401 && !skipRefresh) {
     const refresh = await fetch(`${API_BASE_URL}/api/auth/token/refresh`, { method: 'POST', credentials: 'include' })
     if (refresh.ok) {
