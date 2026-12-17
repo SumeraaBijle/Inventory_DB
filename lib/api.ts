@@ -12,13 +12,6 @@ function errorMessage(payload: unknown) {
 
 export type AuthUser = { email?: string; first_name?: string; last_name?: string; given_name?: string; family_name?: string }
 
-export class ApiUnavailableError extends Error {
-  constructor() {
-    super(`Cannot reach the API at ${API_BASE_URL}.`)
-    this.name = 'ApiUnavailableError'
-  }
-}
-
 export function completeSignIn(result: { access?: string; user?: AuthUser }) {
   if (!result.access) throw new Error('Sign-in did not return an application token.')
   saveAccessToken(result.access)
@@ -36,7 +29,7 @@ export function startDemoSession(name = 'Demo User', email = 'demo@invenzo.local
   clearAccessToken()
   sessionStorage.setItem('fieldnote-current-user', JSON.stringify({ name, email }))
   sessionStorage.setItem('fieldnote-auth-mode', 'demo')
-  sessionStorage.setItem('fieldnote-demo-notice', 'The API is unavailable; you are using local demo data.')
+  sessionStorage.setItem('fieldnote-demo-notice', 'You are using the local demo workspace.')
   window.location.replace('/dashboard')
 }
 
@@ -49,13 +42,8 @@ export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise
   const requestPath = path.endsWith('/') ? path.slice(0, -1) : path
   try {
     response = await fetch(`${API_BASE_URL}${requestPath}`, { ...init, headers, credentials: 'include' })
-  } catch (error) {
-    if (error instanceof TypeError) throw new ApiUnavailableError()
-    throw error
-  }
-  if ([502, 503, 504].includes(response.status)) throw new ApiUnavailableError()
-  if (response.status === 500 && (await response.clone().text()).trim() === 'Internal Server Error') {
-    throw new ApiUnavailableError()
+  } catch {
+    throw new Error(`Cannot reach the API at ${API_BASE_URL}. Make sure Django is running and restart Next.js after changing .env.local.`)
   }
   const skipRefresh = /\/api\/auth\/(login|register|token\/refresh)\/?$/.test(path)
   if (response.status === 401 && !skipRefresh) {
