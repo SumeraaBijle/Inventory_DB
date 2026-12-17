@@ -1,17 +1,15 @@
 'use client'
 
 import { type FormEvent, useCallback, useMemo, useState } from 'react'
-import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { ArrowLeft, ArrowRight, Building2, Eye, EyeOff, LockKeyhole, Mail, Sparkles, UserRound } from 'lucide-react'
 import AuthBackdrop from '@/components/auth-backdrop'
 import AuthVisual from '@/components/auth-visual'
 import styles from '@/components/auth-enhanced.module.css'
 import GoogleAuthButton from '@/components/google-auth-button'
-import { apiFetch, saveAccessToken } from '@/lib/api'
+import { apiFetch, completeSignIn } from '@/lib/api'
 
 export default function SignupPage() {
-  const router = useRouter()
   const [notice, setNotice] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
@@ -33,10 +31,9 @@ export default function SignupPage() {
     setLoading(true); setNotice('')
     const form = new FormData(event.currentTarget)
     try {
-      const result = await apiFetch<{ access: string }>('/api/auth/register/', { method: 'POST', body: JSON.stringify({ name: form.get('name'), store_name: form.get('store'), email: form.get('email'), password: form.get('password') }) })
-      saveAccessToken(result.access)
-      router.replace('/dashboard')
-      router.refresh()
+      const result = await apiFetch<{ access: string; user?: { email?: string; first_name?: string; last_name?: string; given_name?: string; family_name?: string } }>('/api/auth/register/', { method: 'POST', body: JSON.stringify({ name: form.get('name'), store_name: form.get('store'), email: form.get('email'), password: form.get('password') }) })
+      completeSignIn(result)
+      return
     } catch (error) { setNotice(error instanceof Error ? error.message : 'Account creation failed.') }
     finally { setLoading(false) }
   }
@@ -44,15 +41,13 @@ export default function SignupPage() {
   const googleSignup = useCallback(async (credential: string) => {
     setLoading(true); setNotice('')
     try {
-      const result = await apiFetch<{ access: string }>('/api/auth/google/', { method: 'POST', body: JSON.stringify({ id_token: credential }) })
-      if (!result.access) throw new Error('Google sign-up did not return an application token.')
-      saveAccessToken(result.access)
-      router.replace('/dashboard')
-      router.refresh()
+      const result = await apiFetch<{ access: string; user?: { email?: string; first_name?: string; last_name?: string; given_name?: string; family_name?: string } }>('/api/auth/google/', { method: 'POST', body: JSON.stringify({ id_token: credential }) })
+      completeSignIn(result)
+      return
     }
     catch (error) { setNotice(error instanceof Error ? error.message : 'Google sign-up failed.') }
     finally { setLoading(false) }
-  }, [router])
+  }, [])
 
   return (
     <main className={`login-page auth-page ${styles.authPage}`}>

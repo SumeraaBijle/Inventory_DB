@@ -17,6 +17,7 @@ import SupplierLogo from './supplier-logo'
 import DashboardHome from './dashboard/dashboard-home'
 import NotificationMenu from './dashboard/notification-menu'
 import SalesPage from './sales/SalesPage'
+import { apiFetch, clearAccessToken } from '@/lib/api'
 const operationItems = [
   {key:'Overview',label:'Dashboard',icon:LayoutDashboard},{key:'Inventory',label:'Products',icon:Boxes},{key:'Orders',label:'Orders',icon:ShoppingBasket},{key:'Reports',label:'Reports',icon:FileText},
 ]
@@ -218,9 +219,11 @@ export default function InventoryDashboard() {
     try{sessionStorage.setItem('fieldnote-current-user',JSON.stringify(profile));setCurrentUser(profile);flash('Account profile updated')}
     catch(error){console.error('Unable to save the Invenzo account profile.',error);flash('Profile changes could not be saved in this browser session')}
   }
-  function signOut(){
+  async function signOut(){
     try{
       sessionStorage.removeItem('fieldnote-current-user')
+      clearAccessToken()
+      await apiFetch('/api/auth/logout/', { method: 'POST' }).catch(() => undefined)
       window.location.assign('/')
     }catch(error){
       console.error('Unable to clear the signed-in Invenzo profile.',error)

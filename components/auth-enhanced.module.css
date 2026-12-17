@@ -254,6 +254,10 @@
   background: linear-gradient(115deg, #9346d8, #c66cf0 52%, #8547ed);
 }
 
+.demoAccess {
+  margin-top: 12px;
+}
+
 .authFooter {
   position: relative;
   z-index: 1;

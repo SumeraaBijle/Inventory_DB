@@ -1,41 +1,36 @@
 'use client'
 
 import { type FormEvent, useCallback, useState } from 'react'
-import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { ArrowLeft, Sparkles } from 'lucide-react'
 import AuthBackdrop from '@/components/auth-backdrop'
 import AuthVisual from '@/components/auth-visual'
 import styles from '@/components/auth-enhanced.module.css'
-import { apiFetch, saveAccessToken } from '@/lib/api'
+import { apiFetch, completeSignIn, startDemoSession } from '@/lib/api'
 import GoogleAuthButton from '@/components/google-auth-button'
 
 export default function LoginPage() {
-  const router = useRouter()
   const [loading, setLoading] = useState(false)
   const [notice, setNotice] = useState('')
 
   const googleLogin = useCallback(async (credential: string) => {
     setLoading(true); setNotice('')
     try {
-      const result = await apiFetch<{ access: string }>('/api/auth/google/', { method: 'POST', body: JSON.stringify({ id_token: credential }) })
-      if (!result.access) throw new Error('Google sign-in did not return an application token.')
-      saveAccessToken(result.access)
-      router.replace('/dashboard')
-      router.refresh()
+      const result = await apiFetch<{ access: string; user?: { email?: string; first_name?: string; last_name?: string; given_name?: string; family_name?: string } }>('/api/auth/google/', { method: 'POST', body: JSON.stringify({ id_token: credential }) })
+      completeSignIn(result)
+      return
     }
     catch (error) { setNotice(error instanceof Error ? error.message : 'Google sign-in failed.') }
     finally { setLoading(false) }
-  }, [router])
+  }, [])
 
   const login = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault(); setLoading(true); setNotice('')
     const form = new FormData(event.currentTarget)
     try {
-      const result = await apiFetch<{ access: string }>('/api/auth/login/', { method: 'POST', body: JSON.stringify({ email: form.get('email'), password: form.get('password') }) })
-      saveAccessToken(result.access)
-      router.replace('/dashboard')
-      router.refresh()
+      const result = await apiFetch<{ access: string; user?: { email?: string; first_name?: string; last_name?: string; given_name?: string; family_name?: string } }>('/api/auth/login/', { method: 'POST', body: JSON.stringify({ email: form.get('email'), password: form.get('password') }) })
+      completeSignIn(result)
+      return
     }
     catch (error) { setNotice(error instanceof Error ? error.message : 'Sign-in failed.') }
     finally { setLoading(false) }
@@ -70,10 +65,13 @@ export default function LoginPage() {
           </form>
           <div className="auth-divider"><span>or continue with</span></div>
           <GoogleAuthButton onCredential={googleLogin} onError={setNotice} />
+          <button type="button" className={`button button-light login-submit ${styles.demoAccess}`} onClick={startDemoSession}>
+            <Sparkles size={15} /> Continue with demo data
+          </button>
 
           {notice && <p className="auth-notice" role="alert">{notice}</p>}
           <div className="auth-switch">New to Invenzo? <Link href="/signup">Create an account</Link></div>
-          <p className="login-demo-note">Your Google ID token is verified by the Django API; application tokens are issued after verification.</p>
+          <p className="login-demo-note">Google sign-in verifies your account with the Django API. Demo access uses sample data in this browser.</p>
         </section>
       </div>
 
